@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://faizul-islam-rifat.vercel.app" target="_blank">
-    <img src="rifat-photo.jpg" alt="Faizul Islam Rifat" width="160" height="160" style="border-radius: 50%; border: 3px solid #7c5cfc; box-shadow: 0 0 35px rgba(124, 92, 252, 0.45); object-fit: cover;" />
+    <img src="favicon.png" alt="Faizul Islam Rifat" width="160" height="160" />
   </a>
 </p>
 
@@ -51,6 +51,7 @@ This website is custom-architected to reflect modern high-converting creator and
   - **Color Palette:** Deep Space Dark (`#0a0a1a`, `#12122a`), Neon Purple (`#7c5cfc`), Electric Cyan (`#00e5ff`), Hot Pink (`#ff6bcb`).
   - **Glassmorphism:** Multi-layered CSS `backdrop-filter: blur(20px)` cards with subtle translucent borders.
   - **Zero Bloat:** Permanent Dark Theme only (no light-mode flashing) and 100% clean English copy.
+  - **Custom Brand Favicon:** Circular cropped browser tab icon (`favicon.png` & multi-size `favicon.ico`) integrated across all 9 pages.
 
 ---
 
@@ -83,6 +84,8 @@ Faizul Islam Rifat/
 ├── shared.css              # Master Glassmorphic Design System, Cyber-Neon Tokens & Responsive Grid
 ├── shared.js               # Global Drawer Menu, Scheduler State, Form Validations & Confetti
 │
+├── favicon.png             # Circular 192x192 PNG Favicon & Apple Touch Icon
+├── favicon.ico             # Multi-resolution Browser Tab Icon (16x16 to 64x64)
 ├── rifat-photo.jpg         # Primary Profile Portrait
 ├── rifat-suit.jpg          # Secondary Formal Portrait
 ├── rifat-outdoor.jpg       # Brand Lifestyle Photo
