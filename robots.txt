@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://faizul-islam-rifat.vercel.app/sitemap.xml
