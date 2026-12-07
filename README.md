@@ -61,6 +61,7 @@ This website is custom-architected to reflect modern high-converting creator and
 | :--- | :--- | :---: | :---: |
 | ⚡ **AutoFlow** | Chrome Extension v2.7.1 for Google Flow automated bulk video generation, prompt scheduling & cloud asset downloads. | Chrome API, JS, Automation | [faizulislamrifat/AutoFlow](https://github.com/faizulislamrifat/AutoFlow) |
 | ✂️ **maklu-cut** | AI-driven video clipping engine engineered for 9:16 vertical shorts, automated hook detection, and kinetic subtitles. | Python, AI/ML, Video Processing | [faizulislamrifat/maklu-cut](https://github.com/faizulislamrifat/maklu-cut) |
+| 🖼️ **photo-card** | Photo Card Studio — Modern Next.js & TypeScript web app for creating clean, shareable social media photo cards & quote graphics. | Next.js, TypeScript, Supabase | [faizulislamrifat/photo-card](https://github.com/faizulislamrifat/photo-card) |
 | 🌐 **FaizulIslamRifat** | Official personal portfolio, interactive calendar scheduler, case studies, and digital agency storefront. | HTML5, CSS3, Vanilla ES6+ | [faizulislamrifat/FaizulIslamRifat](https://github.com/faizulislamrifat/FaizulIslamRifat) |
 
 ---
@@ -92,6 +93,9 @@ Faizul Islam Rifat/
 ├── rifat-glasses.jpg       # Creative Direction Photo
 │
 ├── project-*.jpg           # High-resolution case study preview cards
+├── robots.txt              # Search Engine Crawling Rules
+├── sitemap.xml             # Full XML Sitemap for Google Indexing
+├── LICENSE                 # MIT Open Source License
 └── vercel.json             # Vercel zero-config static deployment settings
 ```
 
