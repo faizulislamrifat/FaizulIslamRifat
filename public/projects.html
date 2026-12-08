@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<script>
+  (function() {
+    try {
+      let _fetch = window.fetch;
+      const def = { get() { return _fetch; }, set(fn) { _fetch = fn; }, configurable: true, enumerable: true };
+      Object.defineProperty(window, 'fetch', def);
+      if (typeof Window !== 'undefined' && Window.prototype) {
+        Object.defineProperty(Window.prototype, 'fetch', def);
+      }
+    } catch (e) {}
+    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-lang', 'en');
+  })();
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects & Case Studies — Faizul Islam Rifat</title>
+<meta name="description" content="Detailed portfolio case studies by Faizul Islam Rifat across modern web development, UI/UX design, and digital marketing campaigns.">
+<!-- SEO & Social Meta Tags -->
+<meta name="author" content="Faizul Islam Rifat">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://faizul-islam-rifat.vercel.app/projects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Faizul Islam Rifat">
+<meta property="og:title" content="Projects & Case Studies — Faizul Islam Rifat">
+<meta property="og:description" content="Explore the 4 real open-source projects built by Faizul Islam Rifat: Photo Card Studio, AutoFlow Chrome Extension, MAKLU CUT, and FaizulIslamRifat Hub.">
+<meta property="og:url" content="https://faizul-islam-rifat.vercel.app/projects.html">
+<meta property="og:image" content="https://faizul-islam-rifat.vercel.app/rifat-outdoor.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Projects & Case Studies — Faizul Islam Rifat">
+<meta name="twitter:description" content="Explore the 4 real open-source projects built by Faizul Islam Rifat: Photo Card Studio, AutoFlow Chrome Extension, MAKLU CUT, and FaizulIslamRifat Hub.">
+<meta name="twitter:image" content="https://faizul-islam-rifat.vercel.app/rifat-outdoor.jpg">
+<!-- /SEO & Social Meta Tags -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="shortcut icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="stylesheet" href="shared.css">
+
+<style>
+/* Projects Page Specific Styles */
+.proj-filter-bar {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 45px;
+}
+.proj-filter-btn {
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-glass);
+  background: var(--bg-glass);
+  color: var(--text-secondary);
+  transition: all var(--transition);
+  font-family: var(--font-main);
+}
+.proj-filter-btn.active, .proj-filter-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 4px 18px var(--accent-glow);
+}
+
+.case-studies-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 32px;
+  margin-bottom: 80px;
+}
+.case-card {
+  overflow: hidden;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition), border-color var(--transition);
+}
+.case-card:hover {
+  transform: translateY(-8px);
+  border-color: var(--border-glass-glow);
+}
+.case-card.hidden { display: none; }
+
+.case-banner {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.case-banner-icon {
+  font-size: 4rem;
+  color: var(--accent);
+  transition: transform var(--transition);
+}
+.case-card:hover .case-banner-icon {
+  transform: scale(1.12);
+}
+.case-badge-floating {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: rgba(10, 10, 26, 0.7);
+  backdrop-filter: blur(8px);
+  color: var(--accent2);
+  border: 1px solid var(--border-glass);
+}
+.case-metrics-badge {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--success);
+  border: 1px solid rgba(34,197,94,0.3);
+  backdrop-filter: blur(8px);
+}
+
+.case-body {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+.case-title {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+.case-snippet {
+  color: var(--text-secondary);
+  font-size: 0.92rem;
+  line-height: 1.7;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+.case-points {
+  list-style: none;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.case-points li {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.case-points li i { color: var(--accent); font-size: 0.75rem; }
+.case-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  border-top: 1px solid var(--border-glass);
+}
+.case-tools-tag {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.case-tools-tag span {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  background: rgba(124, 92, 252, 0.12);
+  border: 1px solid rgba(124, 92, 252, 0.25);
+  color: #c4b5fd;
+  transition: all var(--transition);
+}
+.case-tools-tag span:hover {
+  background: rgba(124, 92, 252, 0.22);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+
+/* Modal Popup */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2500;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: none; align-items: center; justify-content: center;
+  padding: 24px;
+}
+.modal-overlay.active { display: flex; }
+.modal-content {
+  max-width: 750px; width: 100%; max-height: 85vh;
+  overflow-y: auto; padding: 40px; position: relative;
+  border-radius: var(--radius-lg);
+  animation: modalIn .3s ease;
+}
+@keyframes modalIn { from { transform: scale(0.92); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-close {
+  position: absolute; top: 18px; right: 20px;
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--bg-glass); border: 1px solid var(--border-glass);
+  color: var(--text-secondary); cursor: pointer; font-size: 1.2rem;
+  transition: all var(--transition);
+}
+.modal-close:hover { color: var(--accent3); border-color: var(--accent3); transform: rotate(90deg); }
+.modal-header-tag {
+  display: inline-block; padding: 5px 14px; border-radius: 20px;
+  font-size: 0.78rem; font-weight: 700;
+  background: rgba(124,92,252,0.15); color: var(--accent);
+  margin-bottom: 12px;
+}
+.modal-content h2 { font-size: 1.8rem; margin-bottom: 14px; }
+.modal-details-body { color: var(--text-secondary); line-height: 1.8; font-size: 0.95rem; }
+.modal-details-body h4 { color: var(--text-primary); font-size: 1.1rem; margin: 18px 0 8px; }
+.modal-details-body ul { padding-left: 20px; margin-bottom: 16px; }
+.modal-details-body ul li { margin-bottom: 6px; }
+
+/* Testimonials */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 80px;
+}
+.testimonial-card {
+  padding: 32px;
+  position: relative;
+}
+.testimonial-stars { color: #f59e0b; margin-bottom: 14px; font-size: 0.85rem; }
+.testimonial-text {
+  font-style: italic; color: var(--text-secondary);
+  font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px;
+}
+.testimonial-author {
+  display: flex; align-items: center; gap: 12px;
+}
+.author-avatar {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 700; font-size: 1.1rem;
+}
+.author-name { font-weight: 700; font-size: 0.95rem; }
+.author-title { font-size: 0.78rem; color: var(--text-muted); }
+
+@media (max-width: 768px) {
+  .case-studies-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+  .case-banner {
+    height: 190px !important;
+  }
+  .case-body {
+    padding: 22px 18px !important;
+  }
+  .testimonial-card {
+    padding: 22px 18px !important;
+  }
+  .modal-content {
+    padding: 24px 18px !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="mesh-bg"><div class="orb"></div></div>
+
+<!-- ============================================================
+     KHALID FARHAN STYLE HEADER
+     ============================================================ -->
+<header class="kf-header" id="header">
+  <div class="kf-nav-container">
+    <a href="index.html" class="kf-brand">
+      <div class="kf-brand-logo">Faizul Islam <span>Rifat</span></div>
+    </a>
+
+    <!-- Navigation Links (Khalid Farhan Style) -->
+    <ul class="kf-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+
+    <!-- Header Actions -->
+    <div class="kf-header-actions">
+      <a href="contact.html#scheduler" class="kf-cta-btn">
+        <i class="fas fa-calendar-alt"></i>
+        <span>Book A Call</span>
+      </a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open Mobile Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Navigation Drawer (Khalid Farhan Style) -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu" aria-label="Close Menu">&times;</button>
+  <a href="index.html">Home</a>
+  <a href="about.html">About Me</a>
+  <a href="services.html">Services & Packages</a>
+  <a href="skills.html">Skills & Stack</a>
+  <a href="contact.html">Contact & Booking</a>
+  <a href="contact.html#scheduler" class="btn btn-primary" style="margin-top:10px;"><i class="fas fa-calendar-alt"></i> Book A Call</a>
+</div>
+
+<!-- Main Container -->
+<main class="container">
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="badge">
+      <i class="fas fa-layer-group"></i>
+      <span>Official Authored Projects</span>
+    </div>
+    <h1 class="section-title">My Real <span class="accent">Projects & Products</span></h1>
+    <p class="section-subtitle">No dummy templates — every single project below is personally built, open-sourced on GitHub, and live right here on this website.</p>
+    <div style="display:flex; justify-content:center; width:100%;">
+      <div class="breadcrumbs">
+        <a href="index.html">Home</a>
+        <i class="fas fa-chevron-right"></i>
+        <span>Projects</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter Buttons -->
+  <div class="proj-filter-bar reveal">
+    <button class="proj-filter-btn active" data-filter="all">All Projects (4)</button>
+    <button class="proj-filter-btn" data-filter="web">Web Apps (2)</button>
+    <button class="proj-filter-btn" data-filter="ai">AI & Automation (2)</button>
+  </div>
+
+  <!-- Active Skill Filter Indicator Pill -->
+  <div class="active-skill-banner" id="activeSkillBanner">
+    <span><i class="fas fa-filter"></i> Filtering by: <strong id="activeSkillName">All</strong></span>
+    <button class="clear-skill-btn" id="clearSkillBtn" type="button"><i class="fas fa-times-circle"></i> Show All</button>
+  </div>
+
+  <!-- Projects Grid: ONLY 4 REAL PROJECTS -->
+  <section class="case-studies-grid reveal" id="projectsContainer">
+    
+    <!-- 1. Photo Card Studio -->
+    <div class="case-card glass" data-category="web" data-skills="web nextjs typescript react supabase tailwind photo-card">
+      <div class="case-banner" style="background:linear-gradient(135deg, #0f2a2e 0%, #164e52 55%, #2a9d8f 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
+        <i class="fas fa-image" style="font-size:3.2rem; color:#e9c46a;"></i>
+        <span style="font-family:'Outfit',sans-serif; font-size:1.25rem; font-weight:800; color:#fff;">Photo Card Studio</span>
+        <span class="case-badge-floating">Full-Stack Web App</span>
+        <span class="case-metrics-badge"><i class="fas fa-layer-group"></i> 1,000+ Templates</span>
+      </div>
+      <div class="case-body">
+        <h3 class="case-title">Photo Card Studio</h3>
+        <p class="case-snippet">Modern Next.js & TypeScript web application for creating clean, shareable Bengali news photo cards and quote graphics with live trending news feed and AI headline rewriting.</p>
+        <ul class="case-points">
+          <li><i class="fas fa-check"></i> <span>1,000+ ready-to-edit templates & 1-click live trending news import</span></li>
+          <li><i class="fas fa-check"></i> <span>Built with Next.js App Router, TypeScript, Tailwind CSS & Supabase</span></li>
+        </ul>
+        <div class="case-footer">
+          <div class="case-tools-tag">
+            <span>Next.js</span> • <span>TypeScript</span> • <span>Supabase</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="/photo-card" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> Open Live</a>
+            <a href="https://github.com/faizulislamrifat/photo-card" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AutoFlow -->
+    <div class="case-card glass" data-category="ai" data-skills="ai automation chrome extension javascript autoflow google-flow">
+      <div class="case-banner" style="background:linear-gradient(135deg, #0d1137 0%, #24195e 55%, #00b4d8 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
+        <i class="fas fa-bolt" style="font-size:3.2rem; color:#00e5ff;"></i>
+        <span style="font-family:'Outfit',sans-serif; font-size:1.25rem; font-weight:800; color:#fff;">AutoFlow Studio</span>
+        <span class="case-badge-floating">Chrome Extension</span>
+        <span class="case-metrics-badge"><i class="fab fa-google-chrome"></i> v2.7.1 Live</span>
+      </div>
+      <div class="case-body">
+        <h3 class="case-title">AutoFlow — Google Flow Batch Studio</h3>
+        <p class="case-snippet">Manifest V3 Chrome Extension engineered for hands-free batch prompt queueing, smart retries, CSV/Sheets import, and automated cloud downloads.</p>
+        <ul class="case-points">
+          <li><i class="fas fa-check"></i> <span>One-click multi-prompt batch queue with smart retry engine</span></li>
+          <li><i class="fas fa-check"></i> <span>Glassmorphic Chrome side-panel UI with local storage sync</span></li>
+        </ul>
+        <div class="case-footer">
+          <div class="case-tools-tag">
+            <span>JavaScript</span> • <span>Manifest V3</span> • <span>Automation</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="autoflow/" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> Open UI</a>
+            <a href="https://github.com/faizulislamrifat/AutoFlow" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MAKLU CUT -->
+    <div class="case-card glass" data-category="ai" data-skills="ai python automation whisper ffmpeg maklu-cut bengali">
+      <div class="case-banner" style="background:linear-gradient(135deg, #2b0f2f 0%, #5b1854 55%, #ff6bcb 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
+        <i class="fas fa-scissors" style="font-size:3.2rem; color:#ff6bcb;"></i>
+        <span style="font-family:'Outfit',sans-serif; font-size:1.25rem; font-weight:800; color:#fff;">MAKLU CUT</span>
+        <span class="case-badge-floating">AI Automation Engine</span>
+        <span class="case-metrics-badge"><i class="fab fa-python"></i> MIT Open Source</span>
+      </div>
+      <div class="case-body">
+        <h3 class="case-title">MAKLU CUT — AI Clipping Pipeline</h3>
+        <p class="case-snippet">Open-source Python & AI pipeline that automatically scouts viral highlights, generates animated Bengali captions (Hind Siliguri, Kalpurush, Noto Sans), and exports ready clips.</p>
+        <ul class="case-points">
+          <li><i class="fas fa-check"></i> <span>AI-powered highlight scouting with Whisper & FFmpeg pipeline</span></li>
+          <li><i class="fas fa-check"></i> <span>Includes Docker support, Web Studio UI & Android APK build</span></li>
+        </ul>
+        <div class="case-footer">
+          <div class="case-tools-tag">
+            <span>Python</span> • <span>Whisper AI</span> • <span>FFmpeg</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="maklu-cut/" class="btn btn-primary btn-sm"><i class="fas fa-play"></i> Open Site</a>
+            <a href="https://github.com/faizulislamrifat/maklu-cut" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. FaizulIslamRifat -->
+    <div class="case-card glass" data-category="web" data-skills="web html css javascript nextjs seo portfolio">
+      <div class="case-banner" style="background:linear-gradient(135deg, #0a0a1a 0%, #2a1d5e 55%, #7c5cfc 100%); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:10px;">
+        <i class="fas fa-globe" style="font-size:3.2rem; color:#7c5cfc;"></i>
+        <span style="font-family:'Outfit',sans-serif; font-size:1.25rem; font-weight:800; color:#fff;">FaizulIslamRifat</span>
+        <span class="case-badge-floating">Unified Web Hub</span>
+        <span class="case-metrics-badge"><i class="fas fa-rocket"></i> 4-in-1 Live Hub</span>
+      </div>
+      <div class="case-body">
+        <h3 class="case-title">FaizulIslamRifat — Unified Portfolio Hub</h3>
+        <p class="case-snippet">Dark-neon glassmorphic portfolio and single-repo multi-app hub uniting all live projects, custom 1-on-1 booking calendar, Google Calendar & Telegram webhooks.</p>
+        <ul class="case-points">
+          <li><i class="fas fa-check"></i> <span>Unified single-repository Next.js + static HTML architecture</span></li>
+          <li><i class="fas fa-check"></i> <span>Full Open Graph, JSON-LD Schema, sitemap.xml & responsive UI</span></li>
+        </ul>
+        <div class="case-footer">
+          <div class="case-tools-tag">
+            <span>HTML5</span> • <span>CSS3</span> • <span>Next.js</span>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <a href="index.html" class="btn btn-primary btn-sm"><i class="fas fa-home"></i> Home</a>
+            <a href="https://github.com/faizulislamrifat/FaizulIslamRifat" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm"><i class="fab fa-github"></i> GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner reveal">
+    <div class="badge" style="margin-bottom:12px;" data-i18n="cta_badge">Ready to Start?</div>
+    <h2 data-i18n="projects_cta_title">Ready to Create Your Own Success Story?</h2>
+    <p data-i18n="projects_cta_desc">Let's discuss how my visual production, web development, and marketing campaigns can scale your business.</p>
+    <div style="display:flex; justify-content:center; gap:16px; flex-wrap:wrap;">
+      <a href="contact.html" class="btn btn-primary" data-i18n="cta_btn">Start a Project</a>
+      <a href="services.html" class="btn btn-outline" data-i18n="nav_services">View Services & Pricing</a>
+    </div>
+  </section>
+
+</main>
+
+<!-- Modal Overlay for Case Studies -->
+<div class="modal-overlay" id="caseModal">
+  <div class="modal-content glass">
+    <button class="modal-close" id="caseModalClose" aria-label="Close Modal">&times;</button>
+    <img id="caseModalImg" class="modal-hero-img" src="" alt="Case Study Preview" style="display:none;">
+    <span class="modal-header-tag" id="modalTag">Case Study</span>
+    <h2 id="modalTitle">Project Title</h2>
+    <div class="modal-details-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ============================================================
+     KHALID FARHAN 4-COLUMN FOOTER
+     ============================================================ -->
+<footer class="kf-footer">
+  <div class="container">
+    <div class="kf-footer-grid">
+      
+      <!-- Col 1: Brand & Socials -->
+      <div class="kf-footer-col">
+        <a href="index.html" class="kf-brand" style="margin-bottom:16px;">
+          <div class="kf-brand-logo">Faizul Islam <span>Rifat</span></div>
+        </a>
+        <p class="kf-footer-bio">
+          AI tool builder, full-stack web developer, and digital growth strategist — creator of Photo Card Studio, AutoFlow, and MAKLU CUT.
+        </p>
+        <div class="kf-social-links">
+          <a href="https://www.facebook.com/faizulislamxifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.youtube.com/@iamfaizulislamrifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="https://www.linkedin.com/in/iamfaizulislamrifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://www.instagram.com/iamfaizulislamrifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://x.com/faizul_rifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="X / Twitter"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://github.com/faizulislamrifat" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://wa.me/8801834581975" target="_blank" rel="noopener noreferrer" class="kf-social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <!-- Col 2: Navigation -->
+      <div class="kf-footer-col">
+        <h4>Navigation</h4>
+        <ul class="kf-footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Me</a></li>
+          <li><a href="services.html">Services & Packages</a></li>
+          <li><a href="projects.html">Case Studies & Work</a></li>
+          <li><a href="skills.html">Skills & Stack</a></li>
+          <li><a href="github-projects.html">GitHub Projects</a></li>
+          <li><a href="maklu-cut/">MAKLU CUT</a></li>
+          <li><a href="/photo-card">Photo Card Studio</a></li>
+          <li><a href="autoflow/">AutoFlow Studio</a></li>
+          <li><a href="contact.html">Contact & Booking</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 3: Core Solutions -->
+      <div class="kf-footer-col">
+        <h4>Core Solutions</h4>
+        <ul class="kf-footer-links">
+          <li><a href="services.html">AI Automation & Tools</a></li>
+          <li><a href="services.html">Next.js & Full-Stack Web Apps</a></li>
+          <li><a href="services.html">Chrome Extension Development</a></li>
+          <li><a href="/photo-card">Photo Card Studio App</a></li>
+          <li><a href="services.html">Technical SEO & Growth Funnels</a></li>
+          <li><a href="contact.html#scheduler">1-on-1 Consultation Call</a></li>
+        </ul>
+      </div>
+
+      <!-- Col 4: Direct Inquiries & Booking -->
+      <div class="kf-footer-col">
+        <h4>Direct Connect</h4>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:12px;">
+          <strong>Email:</strong> info.faizulislamrifat@gmail.com
+        </p>
+        <p style="font-size:0.88rem; color:var(--text-secondary); line-height:1.6; margin-bottom:16px;">
+          <strong>Location:</strong> Dhaka, Bangladesh (GMT+6)
+        </p>
+        <a href="contact.html#scheduler" class="btn btn-outline btn-sm" style="width:100%; justify-content:center; border-color:var(--accent);">
+          <i class="fas fa-calendar-alt"></i> Book A Strategy Call
+        </a>
+      </div>
+
+    </div>
+
+            <!-- Bottom Bar (Strict Single-Line Alignment) -->
+    <div class="kf-bottom-bar">
+      <div class="kf-bottom-copy">&copy; 2026 Faizul Islam Rifat. All rights reserved.</div>
+      <div class="kf-bottom-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <span class="kf-bullet">•</span>
+        <a href="terms-of-service.html">Terms of Service</a>
+        <span class="kf-bullet">•</span>
+        <a href="github-projects.html">GitHub Projects</a>
+        <span class="kf-bullet">•</span>
+        <a href="about.html" class="kf-verified-tag">Verified Portfolio</a>
+      </div>
+    </div>
+  </div>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+<script src="shared.js"></script>
+<script>
+// Translations for Projects Page
+window.pageTranslations = { en: {} };
+
+// Filter Projects Function
+function filterProjects(filterVal, skillName = null) {
+  const norm = (filterVal || '').toLowerCase().trim();
+  
+  // Highlight matching category button if one exists
+  document.querySelectorAll('.proj-filter-btn').forEach(b => {
+    if (b.getAttribute('data-filter') === norm) {
+      b.classList.add('active');
+    } else {
+      b.classList.remove('active');
+    }
+  });
+
+  // Filter cards
+  let visibleCount = 0;
+  document.querySelectorAll('.case-card').forEach(card => {
+    const cat = (card.getAttribute('data-category') || '').toLowerCase();
+    const skills = (card.getAttribute('data-skills') || '').toLowerCase();
+    
+    let isMatch = false;
+    if (norm === 'all' || norm === '') {
+      isMatch = true;
+    } else if (cat === norm) {
+      isMatch = true;
+    } else if (skills.includes(norm)) {
+      isMatch = true;
+    }
+    
+    if (isMatch) {
+      card.classList.remove('hidden');
+      card.style.setProperty('--stagger-delay', `${visibleCount * 80}ms`);
+      visibleCount++;
+      requestAnimationFrame(() => card.classList.add('is-visible'));
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  // Active filter banner display
+  const banner = document.getElementById('activeSkillBanner');
+  const bannerName = document.getElementById('activeSkillName');
+  if (banner && bannerName) {
+    if (norm !== 'all' && norm !== '') {
+      banner.classList.add('visible');
+      bannerName.textContent = skillName || norm.charAt(0).toUpperCase() + norm.slice(1);
+    } else {
+      banner.classList.remove('visible');
+    }
+  }
+}
+
+// Click listener for filter buttons
+document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const f = this.getAttribute('data-filter');
+    filterProjects(f);
+    history.replaceState(null, '', f === 'all' ? window.location.pathname : `?skill=${f}`);
+  });
+});
+
+// Clear filter button
+const clearSkillBtn = document.getElementById('clearSkillBtn');
+if (clearSkillBtn) {
+  clearSkillBtn.addEventListener('click', () => {
+    filterProjects('all');
+    history.replaceState(null, '', window.location.pathname);
+  });
+}
+
+// URL Parameter & Hash Autofilter on page load
+function checkUrlFilter() {
+  const params = new URLSearchParams(window.location.search);
+  const skillParam = params.get('skill') || params.get('category') || window.location.hash.replace('#', '');
+  if (skillParam) {
+    const skillNameMap = {
+      'nextjs': 'Next.js & React',
+      'typescript': 'TypeScript',
+      'python': 'Python & AI',
+      'wordpress': 'WordPress',
+      'elementor': 'Elementor Pro',
+      'html': 'HTML5 / CSS3',
+      'javascript': 'JavaScript',
+      'ads': 'Meta & Facebook Ads',
+      'youtube': 'YouTube Studio & SEO',
+      'seo': 'YouTube SEO & VidIQ',
+      'figma': 'Figma UI/UX',
+      'photoshop': 'Photoshop',
+      'woocommerce': 'WooCommerce',
+      'analytics': 'Google Analytics',
+      'web': 'Web Development',
+      'marketing': 'Digital Marketing'
+    };
+    const displayName = skillNameMap[skillParam.toLowerCase()] || skillParam;
+    filterProjects(skillParam, displayName);
+
+    // Smooth scroll down to projects section
+    setTimeout(() => {
+      const container = document.getElementById('projectsContainer');
+      if (container) {
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }, 250);
+  }
+}
+
+checkUrlFilter();
+window.addEventListener('hashchange', checkUrlFilter);
+
+// Modal Logic
+const modal = document.getElementById('caseModal');
+const modalClose = document.getElementById('caseModalClose');
+const modalTitle = document.getElementById('modalTitle');
+const modalTag = document.getElementById('modalTag');
+const modalBody = document.getElementById('modalBody');
+const caseModalImg = document.getElementById('caseModalImg');
+
+function openCaseStudyModal(btn) {
+  const isBn = currentLang === 'bn';
+  modalTitle.textContent = btn.getAttribute(isBn ? 'data-title-bn' : 'data-title-en');
+  modalTag.textContent = btn.getAttribute('data-tag');
+  modalBody.innerHTML = btn.getAttribute(isBn ? 'data-details-bn' : 'data-details-en');
+  const imgSrc = btn.getAttribute('data-image');
+  if (caseModalImg && imgSrc) {
+    caseModalImg.src = imgSrc;
+    caseModalImg.style.display = 'block';
+  } else if (caseModalImg) {
+    caseModalImg.style.display = 'none';
+  }
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+document.querySelectorAll('.open-study-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    openCaseStudyModal(this);
+  });
+});
+
+// Click banner to open study modal too
+document.querySelectorAll('.case-card').forEach(card => {
+  const banner = card.querySelector('.case-banner');
+  const btn = card.querySelector('.open-study-btn');
+  if (banner && btn) {
+    banner.style.cursor = 'pointer';
+    banner.addEventListener('click', () => {
+      openCaseStudyModal(btn);
+    });
+  }
+});
+
+modalClose.addEventListener('click', closeModal);
+modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+function closeModal() {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+</script>
+</body>
+</html>
